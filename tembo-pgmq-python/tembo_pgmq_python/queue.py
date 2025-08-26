@@ -23,6 +23,7 @@ class PGMQueue:
     pool_size: int = 10
     kwargs: dict = field(default_factory=dict)
     verbose: bool = False
+    initialize_extensions: bool = False
     log_filename: Optional[str] = None
     pool: ConnectionPool = field(init=False)
     logger: logging.Logger = field(init=False)
@@ -37,7 +38,8 @@ class PGMQueue:
         """
         self.pool = ConnectionPool(conninfo, open=True, **self.kwargs)
         self._initialize_logging()
-        self._initialize_extensions()
+        if self.initialize_extensions:
+            self._initialize_extensions()
 
     def _initialize_logging(self) -> None:
         self.logger = logging.getLogger(__name__)
